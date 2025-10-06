@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郭于瑈的個人學習總經歷</title>
+    <style>
+        /* 基礎樣式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft JhengHei', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #efefef 0%, #d4d4d4 100%);
+            color: #333;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* 頂部色條 */
+        .color-bar {
+            height: 8px;
+            background: linear-gradient(to right, #00b3c4 0%, #0c86b6 25%, #005083 50%, #e46044 75%, #3e3a39 100%);
+        }
+
+        /* 頁首 */
+        .header {
+            background: linear-gradient(135deg, #00b3c4 0%, #005083 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 淡入動畫 */
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        .fade-in-delay {
+            animation: fadeIn 1s ease-in 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            50% {
+                transform: translate(-30px, -30px) rotate(180deg);
+            }
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* 統計卡片 */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #00b3c4 0%, #0c86b6 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1em;
+            opacity: 0.95;
+        }
+
+        /* 區塊樣式 */
+        .section {
+            background: white;
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            border-left: 5px solid #00b3c4;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            animation: slideIn 0.6s ease forwards;
+        }
+
+        .section:nth-child(even) {
+            animation-delay: 0.1s;
+        }
+
+        .section:nth-child(odd) {
+            animation-delay: 0.2s;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 35px rgba(0,0,0,0.12);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section-title {
+            color: #005083;
+            font-size: 2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #0c86b6;
+            font-weight: 700;
+        }
+
+        /* 項目樣式 */
+        .item {
+            margin: 20px 0;
+            padding: 15px 20px;
+            background: linear-gradient(to right, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 8px;
+            border-left: 4px solid #0c86b6;
+            transition: all 0.3s ease;
+        }
+
+        .item:hover {
+            background: linear-gradient(to right, #e6f7fa 0%, #ffffff 100%);
+            border-left-color: #e46044;
+            transform: translateX(5px);
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .item::before {
+            content: "▸";
+            color: #00b3c4;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2em;
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .item:hover::before {
+            transform: translateX(5px);
+        }
+
+        .year {
+            display: inline-block;
+            background: #005083;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-right: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .item:hover .year {
+            background: #00b3c4;
+        }
+
+        .highlight {
+            color: #e46044;
+            font-weight: 600;
+        }
+
+        /* 回到頂部按鈕 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00b3c4 0%, #005083 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .back-to-top:active {
+            transform: translateY(-2px);
+        }
+
+        /* 頁尾 */
+        .footer {
+            background: #3e3a39;
+            color: #898989;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .header p {
+                font-size: 1em;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 1.5em;
+            }
+            
+            .stat-number {
+                font-size: 2em;
+            }
+            
+            .back-to-top {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3em;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 10px;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .item {
+                padding: 12px 15px;
+                font-size: 0.95em;
+            }
+            
+            .year {
+                display: block;
+                margin-bottom: 5px;
+                width: fit-content;
+            }
+        }
+
+        /* 列印樣式 */
+        @media print {
+            .back-to-top,
+            .color-bar {
+                display: none;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            
+            .header {
+                background: #005083;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="color-bar"></div>
+    
+    <header class="header">
+        <h1>郭于瑈的個人學習總經歷</h1>
+        <p>基隆市立暖暖高中 雙語班學生 | 從海洋教育到永續發展與參與地方實踐者</p>
+    </header>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat-card" data-count="30">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">參與活動與專案</div>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #e46044 0%, #d65540 100%);" data-count="4">
+                <div class="stat-number">4</div>
+                <div class="stat-label">競賽獲獎與入選</div>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #005083 0%, #003a5d 100%);" data-count="8">
+                <div class="stat-number">8</div>
+                <div class="stat-label">論壇與工作坊</div>
+            </div>
+        </div>
+
+        <section class="section">
+            <h2 class="section-title">🏆 個人競賽</h2>
+            <div class="item">
+                <span class="year">2024</span>
+                <span class="highlight">1131010梯次全國中學生閱讀心得比賽:優等</span>
+            </div>
+            <div class="item">
+                <span class="year">2024</span>
+                第二屆NODASS大數據競賽:進入複賽
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                臺灣海洋國際青年論壇 海洋行動領袖挑戰賽
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                <span class="highlight">基隆市113學年度I-do自學力提案競賽:金牌獎</span>
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                第三屆NODASS大數據競賽:進行中
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">🌏 雙語班特色課程</h2>
+            <div class="item">
+                <span class="year">2024</span>
+                觀光小尖兵:海科館英語導覽
+            </div>
+            <div class="item">
+                <span class="year">2024</span>
+                雙語班英語日:擔任闖關關主
+            </div>
+            <div class="item">
+                <span class="year">2024-2025</span>
+                與美國先鋒學校進行線上與信件交流
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">🎓 校內特殊課程、活動</h2>
+            <div class="item">
+                <span class="year">2024</span>
+                藏海拾貝課程於海洋環境資訊系上學習
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                基隆市童話藝術節:暖暖高中國際教育成果展:參展
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                與日本若狹高校實體交流:擔任【海洋危機】桌遊關主
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">🌊 專案活動與校外行動</h2>
+            <div class="item">
+                <span class="year">2025</span>
+                <span class="highlight">臺灣青年永續發展協會:第四期影響力見習計畫人員:領域組</span>
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                <span class="highlight">臺灣青年永續發展協會:於領域組內組織循環經濟小組</span>
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                日本姊妹校Ocean Well-being國際教育旅行
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                海科館:迷你貝與海洋環境關懷性研究專題
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                【町並大會在淡山】臺北鐵道沿線歷史文化走讀課程
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                青蚵點:海波浪課程漁師法界:南方澳百年風雨歲月漁人漁法記憶與工藝的起落與新生
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                青蚵點:海波浪課程漁師法界:龜之呼吸,五十之型:龜山島文化運動穿越祭祀的生生流轉
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">💡 參與論壇、工作坊</h2>
+            <div class="item">
+                <span class="year">2024</span>
+                全球企業永續論壇GCSF:與會
+            </div>
+            <div class="item">
+                <span class="year">2024</span>
+                【前進COP29】氣候行動工作坊:參與
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                高中生永續社創工作坊|全球變遷中的韌性城市:參與
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                高中生永續社創工作坊|永續的經濟與消費循環:參與
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                藏文組織永續營運管理進階班②【展場與文創產品的綠色解方與永續材質交流座談會】:與會
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                臺師大暖日永續節開幕式暨世代教育論壇:與會
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                【町並大會在淡山】_台日共學之夜五月場:與會
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                臺灣國際海洋論壇:與會
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">📢 參展及發表活動</h2>
+            <div class="item">
+                <span class="year">2024</span>
+                基隆市力高中融合自主學習成果展:參展
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                p4c兒童哲學教育工作坊:參與
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                <span class="highlight">臺日貝國際交流論壇:發表</span>
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                <span class="highlight">全國春季自主學習交流會:參展及發表</span>
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                <span class="highlight">基隆市力高中融合自主學習成果展:參展及發表</span>
+            </div>
+            <div class="item">
+                <span class="year">2025</span>
+                <span class="highlight">【町並大會在淡山】_台日共學之夜八月場:與會及發表</span>
+            </div>
+        </section>
+    </div>
+
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <footer class="footer">
+        <p>© 2024-2025 個人學習總經歷集 | 持續學習,探索未來!</p>
+    </footer>
+
+    <script>
+        // 等待 DOM 載入完成
+        document.addEventListener('DOMContentLoaded', function() {
+            // 數字動畫
+            animateNumbers();
+            
+            // 滾動動畫觀察器
+            setupScrollAnimations();
+            
+            // 回到頂部按鈕
+            setupBackToTop();
+            
+            // 平滑滾動
+            setupSmoothScroll();
+        });
+
+        // 數字計數動畫
+        function animateNumbers() {
+            const statCards = document.querySelectorAll('.stat-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const card = entry.target;
+                        const target = parseInt(card.dataset.count);
+                        const numberElement = card.querySelector('.stat-number');
+                        animateNumber(numberElement, 0, target, 2000);
+                        observer.unobserve(card);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            statCards.forEach(card => observer.observe(card));
+        }
+
+        function animateNumber(element, start, end, duration) {
+            const startTime = performance.now();
+            const suffix = end >= 30 ? '+' : '';
+            
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // 使用緩動函數
+                const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+                const current = Math.floor(start + (end - start) * easeOutQuart);
+                
+                element.textContent = current + suffix;
+                
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    element.textContent = end + suffix;
+                }
+            }
+            
+            requestAnimationFrame(update);
+        }
+
+        // 滾動動畫設定
+        function setupScrollAnimations() {
+            const sections = document.querySelectorAll('.section');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateX(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        }
+
+        // 回到頂部按鈕功能
+        function setupBackToTop() {
+            const backToTopButton = document.getElementById('backToTop');
+            
+            // 監聽滾動事件
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('visible');
+                } else {
+                    backToTopButton.classList.remove('visible');
+                }
+            });
+            
+            // 點擊事件
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // 平滑滾動設定
+        function setupSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        // 項目懸停效果增強
+        document.addEventListener('DOMContentLoaded', function() {
+            const items = document.querySelectorAll('.item');
+            
+            items.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(8px) scale(1.01)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0) scale(1)';
+                });
+            });
+        });
+
+        // 統計卡片點擊效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const statCards = document.querySelectorAll('.stat-card');
+            
+            statCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // 添加點擊動畫
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            });
+        });
+
+        // 鍵盤導航支援
+        document.addEventListener('keydown', function(e) {
+            // 按 Home 鍵回到頂部
+            if (e.key === 'Home') {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+            
+            // 按 End 鍵到底部
+            if (e.key === 'End') {
+                e.preventDefault();
+                window.scrollTo({
+                    top: document.body.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }
+        });
+
+        // 視窗大小改變時的處理
+        let resizeTimer;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function() {
+                // 可以在這裡添加響應式調整邏輯
+                console.log('視窗大小已調整');
+            }, 250);
+        });
+
+        // 頁面載入進度顯示
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
+            console.log('頁面已完全載入');
+        });
+
+        // 偵測使用者偏好的配色方案
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            console.log('使用者偏好深色模式');
+            // 可以在這裡添加深色模式切換邏輯
+        }
+
+        // 效能監控 (開發用)
+        if (window.performance) {
+            window.addEventListener('load', function() {
+                const perfData = window.performance.timing;
+                const pageLoadTime = perfData.loadEventEnd - perfData.navigationStart;
+                console.log(`頁面載入時間: ${pageLoadTime}ms`);
+            });
+        }
+    </script>
+</body>
+</html>
